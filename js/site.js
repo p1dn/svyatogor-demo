@@ -122,10 +122,28 @@ $('galtabs').addEventListener('click',e=>{const b=e.target.closest('[data-g]');i
 /* ---------- guests & reviews ---------- */
 const guests=[['4c107','Анатолий Белый, актёр'],['75a75','Александр Петров, актёр'],['32b48','Евгений Кунгуров, певец'],['0f0f3','Виктория Толстоганова, актриса'],['d2c0d','Александр Литвинов, продюсер'],['ec99d','Юрий Кузнецов, актёр театра и кино, заслуженный артист России'],['cbf17','Группа «Садко»'],['71559','Дина Гарипова'],['87d74','Милена Фадеева, кинорежиссёр'],['3334d','Николай Бурляев, народный артист России'],['2e738','Михаил Путря'],['88a6b','Российский университет дружбы народов'],['da653','Даниил Страхов, актёр'],['8a242','Татьяна Беляева, заслуженный работник культуры РФ, профессор'],['7a1a2','Дмитрий Соловьёв'],['45385','Виктор Бакке, заслуженный работник культуры РФ']];
 reg('guests',guests.map(([x,c])=>({img:'Media_feedback_feedback_'+x,cap:c})));
-$('guestlist').innerHTML=guests.map(([x,c],k)=>`<button class="guest" data-lb="guests" data-i="${k}"><img src="${I('Media_feedback_feedback_'+x)}" alt="${c}" loading="lazy"><span>${c}</span></button>`).join('');
-const gs=$('guestlist');
-$('gprev').onclick=()=>gs.scrollBy({left:-gs.clientWidth*.8,behavior:reduce?'auto':'smooth'});
-$('gnext').onclick=()=>gs.scrollBy({left:gs.clientWidth*.8,behavior:reduce?'auto':'smooth'});
+const gcard=(clone)=>guests.map(([x,c],k)=>`<button class="guest" data-lb="guests" data-i="${k}"${clone?' aria-hidden="true" tabindex="-1"':''}><img src="${I('Media_feedback_feedback_'+x)}" alt="${clone?'':c}" loading="lazy"><span>${c}</span></button>`).join('');
+$('guestlist').innerHTML=gcard(1)+gcard(0)+gcard(1);
+/* бесконечная лента: три копии списка, держим прокрутку в средней */
+const gs=$('guestlist'),gn=guests.length;
+const gset=()=>gs.children[gn].offsetLeft-gs.children[0].offsetLeft;
+const gstep=()=>gs.children[1].offsetLeft-gs.children[0].offsetLeft;
+const gfix=()=>{const w=gset();if(!w)return;let x=gs.scrollLeft;
+ if(x<w*.5)x+=w;else if(x>w*1.5)x-=w;else return;
+ gs.style.scrollSnapType='none';gs.scrollLeft=x;requestAnimationFrame(()=>{gs.style.scrollSnapType=''})};
+const gstart=()=>{const w=gset();if(w){gs.style.scrollSnapType='none';gs.scrollLeft=w;requestAnimationFrame(()=>{gs.style.scrollSnapType=''})}};
+gstart();addEventListener('load',gstart);
+let gt;gs.addEventListener('scroll',()=>{clearTimeout(gt);gt=setTimeout(gfix,140)},{passive:true});
+let gw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==gw){gw=innerWidth;gstart()}});
+const gmove=d=>gs.scrollBy({left:d*gstep(),behavior:reduce?'auto':'smooth'});
+$('gprev').onclick=()=>{gmove(-1);gpause(8000)};
+$('gnext').onclick=()=>{gmove(1);gpause(8000)};
+/* медленная автопрокрутка, пауза при наведении, касании и фокусе */
+let ghold=0,ghover=false;const gpause=ms=>{ghold=Date.now()+ms};
+gs.addEventListener('pointerenter',()=>ghover=true);gs.addEventListener('pointerleave',()=>ghover=false);
+gs.addEventListener('touchstart',()=>gpause(8000),{passive:true});gs.addEventListener('focusin',()=>gpause(15000));
+if(!reduce)setInterval(()=>{if(ghover||Date.now()<ghold||document.hidden||$('lb').classList.contains('open'))return;
+ const r=gs.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;gmove(1)},3500);
 const revs=[['352ae','Михаил','Отлично!','Отзывчивый персонал, уютная гостиница, чистый и тёплый номер с большой удобной кроватью, прекрасный город. Отличное место для отдыха.'],
  ['db67b','Надежда','Всё хорошо!','Очень вежливый персонал. Удобная двуспальная кровать (один матрас, что важно), хорошие подушки и чистое бельё. С парковкой проблем не было: можно было припарковать машину за территорией (стоянки под видеонаблюдением).'],
  ['9dc0f','Максим','Всё хорошо!','Гостиница находится рядом с центром, в тихом районе. Всё аккуратно, чисто и очень тепло. Доброжелательный персонал, очень радушный хозяин гостиницы, рассказал нам о городе и посоветовал места для экскурсий. Мне и моим друзьям всё понравилось!']];
