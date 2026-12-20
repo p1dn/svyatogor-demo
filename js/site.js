@@ -49,6 +49,17 @@ const R='Media_rooms_';
 const rooms=SITE.rooms;
 const groups=[['all','Все номера'],['1','Одноместные'],['2','Двухместные'],['3','Трёхместные'],['f','Семейные и апартаменты']];
 let rf='all';
+/* сначала показываем только первую строку карточек */
+let roomsOpen=false;
+const clampRooms=()=>{const list=$('roomlist'),btn=$('roomsmore');
+ const cards=[...list.querySelectorAll('.room')].filter(c=>!c.hidden);cards.forEach(c=>c.classList.remove('more'));
+ if(!cards.length){btn.hidden=true;return}
+ const top=cards[0].offsetTop,per=cards.filter(c=>c.offsetTop===top).length;
+ if(!roomsOpen)cards.slice(per).forEach(c=>c.classList.add('more'));
+ btn.hidden=cards.length<=per;btn.setAttribute('aria-expanded',roomsOpen);
+ btn.textContent=roomsOpen?'Свернуть':`Показать все номера (${cards.length})`};
+$('roomsmore').onclick=()=>{roomsOpen=!roomsOpen;clampRooms();if(!roomsOpen)$('rooms').scrollIntoView({behavior:reduce?'auto':'smooth'})};
+let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;clampRooms()}});
 rooms.forEach((r,i)=>reg('room'+i,r.im.map(x=>({img:R+x,cap:r.t}))));
 $('roomlist').innerHTML=rooms.map((r,i)=>st(r)==='hidden'?'':`<article class="room" data-g="${r.g}"><div class="car"><div class="strip" tabindex="0" aria-label="Фото: ${r.t}">${r.im.map((x,k)=>`<button data-lb="room${i}" data-i="${k}" aria-label="Открыть фото ${k+1}"><img src="${I(R+x)}" alt="${r.t}" loading="lazy"></button>`).join('')}</div>
   ${r.im.length>1?`<button class="nav prev" aria-label="Предыдущее фото">‹</button><button class="nav next" aria-label="Следующее фото">›</button>`:''}<span class="cnt">${r.im.length} фото</span></div>
@@ -59,6 +70,7 @@ $('roomlist').innerHTML=rooms.map((r,i)=>st(r)==='hidden'?'':`<article class="ro
 const drawRooms=()=>{
  $('filters').innerHTML=groups.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${k===rf}">${l}</button>`).join('');
  document.querySelectorAll('#roomlist .room').forEach(a=>{a.hidden=!(rf==='all'||a.dataset.g===rf)});
+ clampRooms();
 };
 drawRooms();
 $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){rf=b.dataset.f;drawRooms()}});

@@ -336,6 +336,13 @@ label.chk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var
 .doc ul{padding-left:20px}
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 8px}
 .toc a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:14px;font-weight:600}
+/* rooms: show more */
+.room.more{display:none}
+.morebox{display:flex;justify-content:center;margin-top:28px}
+.morebox .btn{min-width:260px}
+/* services list in one column */
+.svl{font-size:16px;gap:10px;margin-bottom:6px}
+.svh{font:600 15px Manrope,sans-serif;color:var(--mut);margin:14px 0 8px;text-transform:none}
 /* scroll animations */
 #sprog{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--gold);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
 html.anim .rv{opacity:0;transform:translateY(32px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
