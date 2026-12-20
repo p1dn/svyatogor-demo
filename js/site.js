@@ -150,5 +150,43 @@ const revs=[['352ae','Михаил','Отлично!','Отзывчивый пе
 $('revlist').innerHTML=revs.map(([x,n,h,t])=>`<div class="rev"><img src="${I('Media_feedback_feedback_'+x)}" alt="${n}" loading="lazy"><div><b>${h}</b><p>${t}</p><span class="mut">${n}</span></div></div>`).join('');
 reg('awd',['Media_Pg_svid_img_0cd6b','Media_Pg_svid_img_339f0'].map(x=>({img:x,cap:'Свидетельство'})));
 
+/* ---------- scroll animations ---------- */
+{
+const home=$('home');
+if(!reduce&&'IntersectionObserver' in window&&home){
+ document.documentElement.classList.add('anim');
+ const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.12});
+ const groups=[
+  ['#home section:not(.hero) h2, #home .lead, #home .hrow, #home .filters',''],
+  ['.facts > div',''],
+  ['.rooms > .room',''],['.halls > .hall',''],['.svc > .sv',''],['.promos > .pr','z'],
+  ['.gal > button','z'],['.cafeimgs > button','z'],['.revs > .rev',''],['.ct > div',''],
+  ['.prices > div','l'],['#about .ph','r'],['#about ul.ticks li','l'],['#cafe ul.ticks li','l'],
+  ['.guests',''],['.awards',''],['#halls .cols2 > .sv',''],['#contacts .cols2 > div',''],['#contacts .lead','']];
+ const scan=()=>{groups.forEach(([sel,v])=>{const els=[...document.querySelectorAll(sel)].filter(el=>!el.classList.contains('rv')&&!el.closest('.rv'));
+  els.forEach((el,k)=>{el.classList.add('rv');if(v)el.classList.add(v);el.style.setProperty('--d',(k%4)*0.09+'s');io.observe(el)})})};
+ scan();
+ new MutationObserver(()=>scan()).observe(home,{childList:true,subtree:true});
+}
+/* hero parallax, header shadow, progress bar */
+const hero=document.querySelector('.hero'),cap=document.querySelector('.hero .cap'),hdr=$('hdr'),bar=$('sprog');
+let tick=false;
+const onScroll=()=>{tick=false;const y=scrollY;
+ hdr.classList.toggle('scrolled',y>10);
+ const max=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${max>0?Math.min(1,y/max):0})`;
+ if(!reduce&&hero&&!hero.closest('[hidden]')){const h=hero.offsetHeight;if(y<h){
+  document.querySelectorAll('.hero .sl img').forEach(i=>{i.style.transform=`translateY(${y*0.35}px) scale(1.06)`});
+  cap.style.transform=`translateY(${y*0.18}px)`;cap.style.opacity=Math.max(0,1-y/(h*0.75))}}};
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+/* count-up for numbers in the facts strip */
+if(!reduce&&'IntersectionObserver' in window){
+ const cio=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
+  const b=e.target,txt=b.textContent,m=txt.match(/\d+/);if(!m||+m[0]>=1000)return;const end=+m[0],t0=performance.now(),dur=1400;
+  const step=t=>{const k=Math.min(1,(t-t0)/dur),v=Math.round(end*(1-Math.pow(1-k,3)));b.textContent=txt.replace(m[0],v);if(k<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step)})},{threshold:.6});
+ document.querySelectorAll('.facts b').forEach(b=>cio.observe(b));
+}
+}
+
 
 })();
