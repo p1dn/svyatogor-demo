@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Бронирование проживания — отель «Святогор», Муром</title>
+<meta name="description" content="Онлайн-бронирование номеров в гостинично-оздоровительном комплексе «Святогор» в Муроме.">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<header>
+ <div class="top">
+  <a class="logo" href=".././" aria-label="Святогор — на главную"><img src="../i/Content_images_mh_logo-shapka2_o.webp" alt="Святогор"></a>
+  <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  <nav class="main" id="nav">
+   <a href="../#about">О комплексе</a><a href="../#rooms">Номера</a><a href="../#cafe">Кафе</a><a href="../#halls">Залы</a><a href="../#services">Услуги</a><a href="../#promo">Акции</a><a href="../#photo">Фото</a><a href="../#contacts">Контакты</a>
+  </nav>
+  <a class="btn" href="../booking/">Забронировать</a>
+ </div>
+</header>
+<main>
+<section class="band alt">
+ <div class="wrap">
+  <div id="personal-agree" hidden>
+   <p>Даю своё согласие на обработку персональных данных в соответствии с документом <a href="../privacy/">Положение об обработке персональных данных</a></p>
+   <button class="btn" type="button" id="close-personal">Подтверждаю согласие</button>
+  </div>
+  <div class="bk-center">
+   <h1 class="pg">Бронирование проживания</h1>
+   <p class="lead">Добро пожаловать к нам в отель! Выбирайте даты и номер для бронирования</p>
+  </div>
+  <p class="pd-alert">Выполняя бронирование, Вы даёте своё согласие на передачу персональных данных сервису <a href="https://www.travelline.ru" rel="noopener noreferrer">Travelline</a> в соответствии с их <a href="https://www.travelline.ru/support/privacy/politika-konfidentsialnosti/" rel="noopener noreferrer">политикой конфиденциальности</a></p>
+  <div class="booking-form">
+   <!-- start TL Search form -->
+   <div id="block-search">
+    <div id="tl-search-form" class="tl-container"><noindex><a href="https://www.travelline.ru/products/tl-hotel" rel="nofollow noopener">Модуль онлайн-бронирования</a></noindex></div>
+   </div>
+   <!-- end TL Search form -->
+  </div>
+  <div class="card pad" id="tl-fail" hidden role="alert" style="margin-top:20px"><b>Модуль онлайн-бронирования сейчас не загрузился.</b><span>Обновите страницу или забронируйте номер по телефону <a href="tel:+79209147771">+7 (920) 914-77-71</a>, <a href="tel:+74923491888">+7 (49234) 91-888</a> или в WhatsApp <a href="https://wa.me/79209147771" rel="noopener noreferrer">+7 (920) 914-77-71</a>.</span></div>
+ </div>
+</section>
+</main>
+<footer class="band" style="padding-block:32px">
+ <div class="wrap" style="display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap">
+  <span>© Гостинично-оздоровительный комплекс «Святогор», Муром</span>
+  <a href="../privacy/">Положение об обработке персональных данных</a>
+ </div>
+</footer>
+<div class="cookie" id="cookie" hidden><p>Сайт использует файлы cookie сервиса TravelLine для работы онлайн-бронирования. Продолжая пользоваться сайтом, вы соглашаетесь с этим. Подробнее — в <a href="../privacy/">Положении об обработке персональных данных</a>.</p><button class="btn" type="button" id="cookie-ok">Понятно</button></div>
+<script src="../js/common.js"></script>
+<script>
+(function(){
+/* согласие на обработку ПД — как на старом сайте: запоминается в cookie PersonalName */
+var pa=document.getElementById('personal-agree');
+if(document.cookie.indexOf('PersonalName=true')<0){pa.hidden=false;
+ document.getElementById('close-personal').onclick=function(){document.cookie='PersonalName=true; path=/; max-age=31536000';pa.style.opacity=0;setTimeout(function(){pa.remove()},300)}}
+setTimeout(function(){var f=document.getElementById('tl-search-form');
+ if(!f.querySelector('iframe,div,form'))document.getElementById('tl-fail').hidden=false},15000);
+})();
+</script>
+<!-- TravelLine: модуль онлайн-бронирования (код отеля TL-INT-pozvon) -->
+<script>
+(function(w){var q=[['setContext','TL-INT-pozvon','ru'],['embed','search-form',{container:'tl-search-form'}]];
+var t=w.travelline=(w.travelline||{}),ti=t.integration=(t.integration||{});ti.__cq=ti.__cq?ti.__cq.concat(q):q;
+if(!ti.__loader){ti.__loader=true;var d=w.document,p=d.location.protocol,s=d.createElement('script');s.type='text/javascript';s.async=true;
+s.src=(p=='https:'?p:'http:')+'//ibe.tlintegration.com/integration/loader.js';(d.getElementsByTagName('head')[0]||d.getElementsByTagName('body')[0]).appendChild(s);}})(window);
+</script>
+</body>
+</html>
